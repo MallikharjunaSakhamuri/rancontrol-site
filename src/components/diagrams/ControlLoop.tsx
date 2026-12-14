@@ -149,7 +149,8 @@ export function LoopDiagram({ className = "" }: { className?: string }) {
   const animated = playing && canAnimate;
 
   return (
-    <figure className={className}>
+    <figure className={`relative ${className}`}>
+      <LoopPauseButton />
       <svg viewBox="0 0 600 560" className="h-auto w-full" role="group" aria-labelledby="loop-title" aria-describedby="loop-desc">
         <title id="loop-title">The RANControl intelligence loop</title>
         <desc id="loop-desc">
@@ -261,10 +262,26 @@ export function LoopDiagram({ className = "" }: { className?: string }) {
   );
 }
 
-function LoopLegend() {
+function LoopPauseButton() {
   const { playing, setPlaying, canAnimate } = useLoop();
+  if (!canAnimate) return null;
+  const label = playing ? "Pause animation" : "Play animation";
   return (
-    <figcaption className="mt-3 flex flex-wrap items-end justify-between gap-x-6 gap-y-3 border-t border-line pt-4">
+    <button
+      type="button"
+      onClick={() => setPlaying(!playing)}
+      aria-label={label}
+      title={label}
+      className="absolute right-0 top-0 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-ink shadow-[0_1px_2px_rgba(10,37,64,0.06)] transition-colors hover:border-ice hover:text-blue"
+    >
+      {playing ? <Pause aria-hidden="true" className="h-3.5 w-3.5" fill="currentColor" /> : <Play aria-hidden="true" className="ml-0.5 h-3.5 w-3.5" fill="currentColor" />}
+    </button>
+  );
+}
+
+function LoopLegend() {
+  return (
+    <figcaption className="mt-3 border-t border-line pt-4">
       <ul className="grid gap-x-6 gap-y-2 text-[0.84rem] text-muted sm:grid-cols-2">
         {flowLegend.map(({ flow, label }) => (
           <li key={flow} className="inline-flex items-center gap-2">
@@ -275,17 +292,6 @@ function LoopLegend() {
           </li>
         ))}
       </ul>
-      {canAnimate && (
-        <button
-          type="button"
-          onClick={() => setPlaying(!playing)}
-          className="inline-flex items-center gap-1.5 rounded-[6px] border border-line bg-white px-2.5 py-1 text-[0.82rem] font-medium text-ink hover:border-ice"
-          aria-pressed={!playing}
-        >
-          {playing ? <Pause aria-hidden="true" className="h-3.5 w-3.5" /> : <Play aria-hidden="true" className="h-3.5 w-3.5" />}
-          {playing ? "Pause animation" : "Play animation"}
-        </button>
-      )}
     </figcaption>
   );
 }

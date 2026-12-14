@@ -24,7 +24,11 @@ export default function Home() {
     <>
       {/* 1. Compact hero */}
       <section aria-labelledby="hero-title" className="hero-band on-navy relative isolate overflow-hidden">
-        <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
+        <svg aria-hidden="true" viewBox="0 0 1200 1200" className="hero-rings pointer-events-none absolute -z-10 h-[1200px] w-[1200px]">
+          {Array.from({ length: 14 }, (_, k) => 90 + k * 62).map((r, k) => (
+            <circle key={r} cx="600" cy="600" r={r} fill="none" stroke={k % 4 === 1 ? "#00B8D4" : "#FFFFFF"} strokeOpacity={k % 4 === 1 ? 0.4 : 0.15} strokeWidth={k % 4 === 1 ? 1.4 : 1.1} strokeDasharray={k % 4 === 3 ? "2 7" : undefined} />
+          ))}
+        </svg>
         <div className="wrap grid items-center gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-14">
           <div className="lg:col-span-6">
             <p className="label text-cyan!">Adaptive intelligence for Open RAN</p>
@@ -41,7 +45,9 @@ export default function Home() {
               <ButtonLink href="/technology/" variant="onNavyGhost" arrow>Explore the Technology</ButtonLink>
             </div>
           </div>
-          <div className="rounded-[10px] p-1.5 ring-1 ring-white/12 bg-white/[0.04] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] lg:col-span-6">
+          <div className="relative lg:col-span-6">
+            <div aria-hidden="true" className="hero-layer absolute inset-0 translate-x-3 translate-y-3 rounded-[12px] sm:translate-x-5 sm:translate-y-5" />
+            <div className="relative rounded-[10px] bg-white/[0.05] p-1.5 ring-1 ring-white/15 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6)] backdrop-blur-[2px]">
             <Photo
               base="/images/photos/hero-network-lab"
               widths={[1176, 720]}
@@ -51,6 +57,7 @@ export default function Home() {
               alt="Telecommunications equipment racks and monitoring screens in a network laboratory"
               className="lg:max-h-[420px] object-[30%_50%]"
             />
+            </div>
           </div>
         </div>
         <div aria-hidden="true" className="h-[3px] w-full bg-[linear-gradient(90deg,#1565FF_0%,#00B8D4_60%,rgba(0,184,212,0)_100%)]" />
