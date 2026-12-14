@@ -45,11 +45,12 @@ export function Footer() {
 
       <div className="border-t border-line bg-mist">
         <div className="wrap grid gap-5 py-7 lg:grid-cols-12 lg:items-center">
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-4">
+          <div className="flex flex-wrap items-center gap-x-8 gap-y-4 lg:col-span-5">
+            <img src={asset("/brand/atu-logo.png")} width={241} height={151} alt="Atlantic Technological University, Ollscoil Teicneolaíochta an Atlantaigh" className="h-[60px] w-auto mix-blend-multiply" />
             <img src={asset("/brand/arc-hub-for-ict-logo.png")} width={235} height={176} alt="ARC Hub for ICT" className="h-12 w-auto mix-blend-multiply" />
             <img src={asset("/brand/research-ireland-logo.png")} width={372} height={76} alt="Taighde Éireann, Research Ireland" className="h-7 w-auto mix-blend-multiply" />
           </div>
-          <div className="space-y-2 text-[0.82rem] leading-relaxed text-muted lg:col-span-8">
+          <div className="space-y-2 text-[0.82rem] leading-relaxed text-muted lg:col-span-7">
             <p>{site.funding.supportLine} {site.funding.statementEn}</p>
             <p lang="ga">{site.funding.statementGa}</p>
             <ul className="flex flex-wrap gap-x-5 gap-y-1 pt-1">
