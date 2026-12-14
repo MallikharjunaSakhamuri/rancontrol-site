@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* RANControl design tokens. Brand colours are the approved palette; text and line tones are
+   darker neutrals chosen for WCAG 2.2 AA contrast. Orange and cyan are accents only. */
+@theme {
+  --color-navy: #0A2540;
+  --color-navy-2: #0F2E4F;
+  --color-navy-3: #163A61;
+  --color-blue: #1565FF;
+  --color-blue-dark: #0D4FD1;
+  --color-cyan: #00B8D4;
+  --color-orange: #FF7A00;
+  --color-slate: #94A3B8;
+  --color-mist: #F5F8FC;
+  --color-ink: #0A2540;
+  --color-body: #334155;
+  --color-muted: #51607A;
+  --color-line: #DCE4EF;
+  --color-onnavy: #B9C8DE;
+
+  --font-display: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-sans: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-white font-sans text-body antialiased; font-size: 17px; line-height: 1.65; }
+  h1, h2, h3, h4 { @apply font-display text-ink; letter-spacing: -0.015em; }
+  ::selection { background: #1565FF33; }
+  :focus-visible { outline: 3px solid var(--color-blue); outline-offset: 3px; border-radius: 2px; }
+  .on-navy :focus-visible { outline-color: #FFFFFF; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10; }
+  .section { @apply py-20 sm:py-24 lg:py-28; }
+  .h1 { @apply font-display font-bold text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem]; }
+  .h2 { @apply font-display font-bold text-[1.9rem] leading-[1.15] sm:text-4xl lg:text-[2.6rem]; }
+  .h3 { @apply font-display font-semibold text-xl leading-snug; }
+  .kicker { @apply font-display text-[0.95rem] font-semibold text-blue; }
+  .lead { @apply text-lg leading-relaxed sm:text-xl; }
+  .prose-measure { max-width: 66ch; }
+  .note { @apply font-mono text-[0.78rem] leading-relaxed tracking-tight; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
