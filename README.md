@@ -70,7 +70,8 @@ src/
     layout/                 Header (responsive menu), Footer, CurrentYear
     ui/                     Button, Section, PageHero
     sections/               CtaBand, UseCasePhotos
-    diagrams/               ControlLoop (five-stage sequence), ArchitectureDiagram (O-RAN placement)
+    diagrams/               ControlLoop (project loop illustration and stage list), ArchitectureDiagram (O-RAN placement)
+    sections/CellPattern    hexagonal cell-grid background used on the dark bands
     contact/ContactForm.tsx accessible enquiry form
 public/brand/               logo, favicon, Open Graph image, funder logos
 public/images/use-cases/    licensed photographs (none yet)
@@ -88,7 +89,9 @@ Adding approved results later: add a section component in `src/components/sectio
 | Favicon and app icons | Cropped from the supplied logo (tower and signal) | No recolouring |
 | `og-image.png` | Generated from the supplied logo and approved tagline | 1200 × 630 |
 | `arc-hub-for-ict-logo.png`, `research-ireland-logo.png` | Extracted from the approved RANControl one-pager | Low resolution: replace with official files |
-| Control loop and architecture diagram | Built in HTML/CSS for this site | No illustrations, generated images or charts |
+| `public/images/rancontrol-control-loop.png` | Control-loop illustration supplied by the project | Cropped to content only |
+| `public/images/rancontrol-banner*.webp` | Homepage banner supplied by the project | Converted to WebP (full size and 1200 px); content unchanged |
+| Architecture diagram, cell-grid pattern | Built in HTML/CSS/SVG for this site | No generated images or charts |
 | Fonts | Manrope, Inter, IBM Plex Mono via Fontsource | SIL Open Font License 1.1 |
 | Icons | Lucide | ISC licence |
 | Photographs | None yet | See below |

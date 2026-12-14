@@ -83,7 +83,7 @@ export default function PartnershipsPage() {
         title="Building more intelligent wireless networks, together."
         text="Whether you operate networks, build RAN or RIC platforms, or integrate wireless solutions for industry, we would like to hear about your requirements."
         primary={cta.partnership}
-        secondaryLabel="Request a Demo"
+        secondaryLabel="Request a demonstration"
         secondaryEnquiry="demo"
       />
     </>

@@ -129,8 +129,10 @@ export type EnquiryKey = (typeof enquiryTypes)[number]["key"];
 export const contactHref = (key?: EnquiryKey) => (key ? `/contact/?enquiry=${key}` : "/contact/");
 
 export const cta = {
-  demo: { label: "Request a Demo", href: contactHref("demo") },
-  partnership: { label: "Discuss a Partnership", href: contactHref("partnership") },
-  contact: { label: "Contact Our Team", href: contactHref() },
-  technology: { label: "Explore the Technology", href: "/technology/" },
+  /** Primary site-wide call to action. "Request a demonstration" remains an enquiry type in the form. */
+  contactUs: { label: "Contact us", href: contactHref() },
+  demo: { label: "Request a demonstration", href: contactHref("demo") },
+  partnership: { label: "Discuss a partnership", href: contactHref("partnership") },
+  contact: { label: "Contact our team", href: contactHref() },
+  technology: { label: "Explore the technology", href: "/technology/" },
 } as const;

@@ -65,19 +65,12 @@ export function Header() {
               );
             })}
           </ul>
-          <span className="h-6 w-px bg-line" aria-hidden="true" />
           <Link
-            href="/contact/"
+            href={cta.contactUs.href}
             aria-current={pathname.startsWith("/contact/") ? "page" : undefined}
-            className={`text-[0.97rem] font-medium hover:text-blue ${pathname.startsWith("/contact/") ? "text-blue" : "text-ink"}`}
-          >
-            Contact
-          </Link>
-          <Link
-            href={cta.demo.href}
             className="inline-flex min-h-11 items-center rounded-[6px] bg-navy px-5 font-display text-[0.95rem] font-semibold text-white transition-colors hover:bg-navy-3"
           >
-            {cta.demo.label}
+            {cta.contactUs.label}
           </Link>
         </nav>
 
@@ -102,7 +95,7 @@ export function Header() {
       >
         <nav aria-label="Mobile" className="wrap py-4">
           <ul className="divide-y divide-line">
-            {nav.map((item) => (
+            {nav.filter((n) => n.href !== "/contact/").map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
@@ -115,10 +108,10 @@ export function Header() {
             ))}
           </ul>
           <Link
-            href={cta.demo.href}
+            href={cta.contactUs.href}
             className="mt-4 flex min-h-12 items-center justify-center rounded-[6px] bg-navy font-display font-semibold text-white"
           >
-            {cta.demo.label}
+            {cta.contactUs.label}
           </Link>
         </nav>
       </div>

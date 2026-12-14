@@ -74,7 +74,7 @@ export default function UseCasesPage() {
         title="Have a scenario where performance matters?"
         text="Tell us about your operational environment and service requirements. We are interested in industry-led use-case validation and collaborative evaluation."
         primary={{ label: "Discuss your use case", href: contactHref("use-case") }}
-        secondaryLabel="Request a Demo"
+        secondaryLabel="Request a demonstration"
         secondaryEnquiry="demo"
       />
     </>

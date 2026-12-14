@@ -5,7 +5,7 @@ import { contactHref, cta, type EnquiryKey } from "@/config/site";
 export function CtaBand({
   title,
   text,
-  primary = cta.demo,
+  primary = cta.contactUs,
   secondaryLabel = cta.contact.label,
   secondaryEnquiry,
 }: {
