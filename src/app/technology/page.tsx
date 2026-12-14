@@ -1,7 +1,7 @@
 import { PageHero } from "@/components/ui/PageHero";
 import { ButtonLink } from "@/components/ui/Button";
 import { ArchitectureDiagram } from "@/components/diagrams/ArchitectureDiagram";
-import { LoopDiagram, LoopStages } from "@/components/diagrams/ControlLoop";
+import { LoopDiagram, LoopProvider, LoopStages } from "@/components/diagrams/ControlLoop";
 import { contactHref, site } from "@/config/site";
 import { pageMetadata } from "@/config/metadata";
 
@@ -61,7 +61,7 @@ export default function TechnologyPage() {
 
       {/* Intelligent network control */}
       <section aria-labelledby="control-title" className="section bg-white">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <LoopProvider className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-6">
             <h2 id="control-title" className="h2">Intelligent network control</h2>
             <p className="mt-4 text-body">RANControl follows a five-stage intelligence loop, repeated continuously in the near-real-time control loop.</p>
@@ -75,8 +75,8 @@ export default function TechnologyPage() {
               ))}
             </dl>
           </div>
-          <div className="mx-auto w-full max-w-[520px] lg:col-span-6"><LoopDiagram /></div>
-        </div>
+          <div className="mx-auto w-full max-w-[540px] lg:col-span-6"><LoopDiagram /></div>
+        </LoopProvider>
       </section>
 
       {/* Integration and evaluation */}

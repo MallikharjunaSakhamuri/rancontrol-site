@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Gauge, RefreshCcwDot, ShieldCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Photo } from "@/components/ui/Photo";
-import { LoopDiagram, LoopStages } from "@/components/diagrams/ControlLoop";
+import { LoopDiagram, LoopProvider, LoopStages } from "@/components/diagrams/ControlLoop";
 import { useCases } from "@/content/useCases";
 import { contactHref, cta, site } from "@/config/site";
 import { pageMetadata } from "@/config/metadata";
@@ -77,7 +77,7 @@ export default function Home() {
 
       {/* 3. How RANControl works */}
       <section aria-labelledby="how-title" className="section bg-mist">
-        <div className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <LoopProvider className="wrap grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="lg:col-span-5">
             <h2 id="how-title" className="h2">From network intelligence to action.</h2>
             <p className="lead mt-4 text-body">A continuous, adaptive control loop designed to translate network observations into intelligent control decisions.</p>
@@ -86,10 +86,10 @@ export default function Home() {
               Explore the Technology <ArrowRight aria-hidden="true" className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mx-auto w-full max-w-[540px] lg:col-span-7">
+          <div className="mx-auto w-full max-w-[560px] lg:col-span-7">
             <LoopDiagram />
           </div>
-        </div>
+        </LoopProvider>
       </section>
 
       {/* 4. Application areas */}
