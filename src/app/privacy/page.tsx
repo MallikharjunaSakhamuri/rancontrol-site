@@ -31,7 +31,7 @@ export default function PrivacyPage() {
           <p className="mt-4 text-body">The enquiry form does not transmit or store anything. When you choose to continue, your browser prepares an email that you send from your own email account. Nothing reaches us unless you send that email.</p>
         )}
         <p className="mt-4 text-body">
-          When you contact us, we use your name, organisation, job title, email address, country and message only to respond to your enquiry and to continue any discussion you request. We do not use them for marketing and do not share them outside the RANControl team at {site.institution.name} except where needed to respond to you. Enquiries are retained only as long as needed for that purpose.
+          When you contact us, we use your name, organisation, email address, area of interest and message only to respond to your enquiry and to continue any discussion you request. We do not use them for marketing and do not share them outside the RANControl team at {site.institution.name} except where needed to respond to you. Enquiries are retained only as long as needed for that purpose.
         </p>
         <p className="mt-4 text-body">Please do not include confidential or sensitive personal information in an enquiry.</p>
 

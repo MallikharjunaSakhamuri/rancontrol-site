@@ -39,12 +39,12 @@
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10; }
-  .section { @apply py-20 sm:py-24 lg:py-28; }
-  .h1 { @apply font-display font-bold text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem]; }
-  .h2 { @apply font-display font-bold text-[1.9rem] leading-[1.15] sm:text-4xl lg:text-[2.6rem]; }
+  .section { @apply py-10 sm:py-14 lg:py-[72px]; }
+  .h1 { @apply font-display font-bold text-[2.25rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3.35rem]; letter-spacing: -0.025em; }
+  .h2 { @apply font-display font-bold text-[1.75rem] leading-[1.15] sm:text-[2rem] lg:text-[2.3rem]; letter-spacing: -0.02em; }
   .h3 { @apply font-display font-semibold text-xl leading-snug; }
-  .kicker { @apply font-display text-[0.95rem] font-semibold text-blue; }
-  .lead { @apply text-lg leading-relaxed sm:text-xl; }
+  .label { @apply font-display text-[0.78rem] font-semibold uppercase tracking-[0.14em] text-blue; }
+  .lead { @apply text-[1.075rem] leading-relaxed sm:text-[1.15rem]; }
   .prose-measure { max-width: 66ch; }
   .note { @apply font-mono text-[0.78rem] leading-relaxed tracking-tight; }
 }

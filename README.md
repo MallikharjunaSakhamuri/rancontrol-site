@@ -49,7 +49,7 @@ The workflow (`.github/workflows/deploy-pages.yml`) runs **only when started man
 
 ## Contact form
 
-Without `NEXT_PUBLIC_FORM_ENDPOINT`, the form validates the enquiry and then prepares an email for the visitor to send from their own email app (with a copy-to-clipboard fallback). It states clearly that nothing has been sent, and the website never transmits or stores form data. The contact email address is also shown directly on the Contact, Partnerships, About and footer areas.
+Without `NEXT_PUBLIC_FORM_ENDPOINT`, the form validates the enquiry and then prepares an email for the visitor to send from their own email app (with a copy-to-clipboard fallback). It states clearly that nothing has been sent, and the website never transmits or stores form data. The submit button reads "Open email to send enquiry". The contact email address is also shown directly on the Contact, Technology and About pages and in the footer.
 
 With an endpoint configured, the form POSTs JSON and reports success **only** on a 2xx response; on failure it says nothing was delivered and offers the email address. Any endpoint must be approved for GDPR purposes and the Privacy Policy updated before use.
 
@@ -69,9 +69,9 @@ src/
   components/
     layout/                 Header (responsive menu), Footer, CurrentYear
     ui/                     Button, Section, PageHero
-    sections/               CtaBand, UseCasePhotos
-    diagrams/               ControlLoop (project loop illustration and stage list), ArchitectureDiagram (O-RAN placement)
-    sections/CellPattern    hexagonal cell-grid background used on the dark bands
+    sections/               CtaBand
+    ui/Photo.tsx            responsive WebP photographs (lazy below the fold)
+    diagrams/               LoopDiagram + LoopStages (five-stage SVG loop), ArchitectureDiagram (O-RAN placement)
     contact/ContactForm.tsx accessible enquiry form
 public/brand/               logo, favicon, Open Graph image, funder logos
 public/images/use-cases/    licensed photographs (none yet)
@@ -89,12 +89,14 @@ Adding approved results later: add a section component in `src/components/sectio
 | Favicon and app icons | Cropped from the supplied logo (tower and signal) | No recolouring |
 | `og-image.png` | Generated from the supplied logo and approved tagline | 1200 × 630 |
 | `arc-hub-for-ict-logo.png`, `research-ireland-logo.png` | Extracted from the approved RANControl one-pager | Low resolution: replace with official files |
-| `public/images/rancontrol-control-loop.png` | Control-loop illustration supplied by the project | Cropped to content only |
-| `public/images/rancontrol-banner*.webp` | Homepage banner supplied by the project | Converted to WebP (full size and 1200 px); content unchanged |
 | Architecture diagram, cell-grid pattern | Built in HTML/CSS/SVG for this site | No generated images or charts |
+| Five-stage loop diagram | SVG redrawn for this site from the project's loop illustration | Logo at centre; Lucide line icons |
+| `images/photos/hero-network-lab-*.webp` | Supplied by the project (Modern_Telecom_Network_Lab.png) | Source and licence to be confirmed; appears to be a generated image, so it must not be presented as a RANControl installation |
+| `images/photos/industrial-automation-robotics-*.webp` | Supplied by the project | Source and licence to be confirmed; shows third-party (KUKA) logos on the robots |
+| `images/photos/private-5g-enterprise-*.webp` | Supplied by the project | Source and licence to be confirmed (appears to be a stock photograph) |
+| `images/photos/mixed-service-mobile-*.webp` | Supplied by the project | Source and licence to be confirmed; appears to be a generated image |
 | Fonts | Manrope, Inter, IBM Plex Mono via Fontsource | SIL Open Font License 1.1 |
 | Icons | Lucide | ISC licence |
-| Photographs | None yet | See below |
 
 The ATU logo is deliberately not used (no approved asset or permission).
 
@@ -103,7 +105,7 @@ The ATU logo is deliberately not used (no approved asset or permission).
 1. **Approvals:** ATU TTO (public disclosure and IP), the PI, ARC Hub for ICT (send to arc@researchireland.ie), and ATU approval of the institutional attribution statement.
 2. **Production domain:** choose it, then build with `NEXT_PUBLIC_SITE_URL` and `NEXT_PUBLIC_INDEXABLE=true`.
 3. **Funder logos:** obtain official high-resolution ARC Hub for ICT and Research Ireland files, and confirm with ARC Hub whether the full funder strip (EU, Government of Ireland, Southern Regional Assembly, Research Ireland) is required and where it must appear.
-4. **Photographs:** two to four licensed industry photographs (industrial robotics, advanced manufacturing, autonomous mobile robots, private wireless infrastructure). Save them in `public/images/use-cases/`, set `image` (path, alt text, credit) on the matching entry in `src/content/useCases.ts`, and record the source and licence in the table above. The photo strip appears automatically once two are configured.
+4. **Photographs:** confirm the source and licence of each supplied photograph (table above). Replace the robotics image, or obtain permission, because it shows KUKA logos. Do not describe any photograph as a RANControl deployment or laboratory.
 5. **LinkedIn:** set `site.social.linkedin` once the page exists.
 6. **Additional team members:** add confirmed profiles to `site.team`.
 7. **Enquiry endpoint (optional):** only an institution-approved service; update the Privacy Policy first.

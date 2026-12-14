@@ -9,9 +9,7 @@ import { enquiryTypes, site, type EnquiryKey } from "@/config/site";
 type Fields = {
   name: string;
   organisation: string;
-  jobTitle: string;
   email: string;
-  country: string;
   enquiry: EnquiryKey | "";
   message: string;
   consent: boolean;
@@ -25,10 +23,8 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const labels: Record<keyof Fields, string> = {
   name: "Full name",
   organisation: "Organisation",
-  jobTitle: "Job title",
   email: "Business email",
-  country: "Country",
-  enquiry: "Enquiry type",
+  enquiry: "Area of interest",
   message: "Message",
   consent: "Consent",
 };
@@ -37,11 +33,9 @@ function validate(f: Fields): Errors {
   const e: Errors = {};
   if (f.name.trim().length < 2) e.name = "Enter your full name.";
   if (!f.organisation.trim()) e.organisation = "Enter your organisation.";
-  if (!f.jobTitle.trim()) e.jobTitle = "Enter your job title.";
   if (!f.email.trim()) e.email = "Enter your business email address.";
   else if (!EMAIL_RE.test(f.email.trim())) e.email = "Enter an email address in the format name@organisation.com.";
-  if (!f.country.trim()) e.country = "Enter your country.";
-  if (!f.enquiry) e.enquiry = "Select an enquiry type.";
+  if (!f.enquiry) e.enquiry = "Select an area of interest.";
   if (f.message.trim().length < 20) e.message = "Enter a message of at least 20 characters.";
   else if (f.message.length > MAX_MESSAGE) e.message = `Shorten your message to ${MAX_MESSAGE} characters or fewer.`;
   if (!f.consent) e.consent = "Confirm that we may use your details to respond to this enquiry.";
@@ -51,12 +45,10 @@ function validate(f: Fields): Errors {
 function composeText(f: Fields) {
   const type = enquiryTypes.find((t) => t.key === f.enquiry)?.label ?? "";
   return [
-    `Enquiry type: ${type}`,
+    `Area of interest: ${type}`,
     `Name: ${f.name.trim()}`,
     `Organisation: ${f.organisation.trim()}`,
-    `Job title: ${f.jobTitle.trim()}`,
     `Email: ${f.email.trim()}`,
-    `Country: ${f.country.trim()}`,
     "",
     f.message.trim(),
   ].join("\n");
@@ -67,7 +59,7 @@ export function ContactForm() {
   const initial = params.get("enquiry");
   const valid = enquiryTypes.some((t) => t.key === initial) ? (initial as EnquiryKey) : "";
 
-  const [f, setF] = useState<Fields>({ name: "", organisation: "", jobTitle: "", email: "", country: "", enquiry: valid, message: "", consent: false });
+  const [f, setF] = useState<Fields>({ name: "", organisation: "", email: "", enquiry: valid, message: "", consent: false });
   const [errors, setErrors] = useState<Errors>({});
   const [stage, setStage] = useState<"edit" | "ready" | "sending" | "sent" | "failed">("edit");
   const [copied, setCopied] = useState<"idle" | "done" | "error">("idle");
@@ -103,6 +95,7 @@ export function ContactForm() {
     }
     if (!site.formEndpoint) {
       setStage("ready");
+      window.location.href = mailto;
       requestAnimationFrame(() => readyRef.current?.focus());
       return;
     }
@@ -167,13 +160,11 @@ export function ContactForm() {
       <form noValidate onSubmit={onSubmit} aria-describedby={`${uid}-how`} className="grid gap-6 sm:grid-cols-2">
         <div><Label k="name" /><input {...field("name")} className={input} autoComplete="name" value={f.name} onChange={(e) => set("name", e.target.value)} /><Err k="name" /></div>
         <div><Label k="organisation" /><input {...field("organisation")} className={input} autoComplete="organization" value={f.organisation} onChange={(e) => set("organisation", e.target.value)} /><Err k="organisation" /></div>
-        <div><Label k="jobTitle" /><input {...field("jobTitle")} className={input} autoComplete="organization-title" value={f.jobTitle} onChange={(e) => set("jobTitle", e.target.value)} /><Err k="jobTitle" /></div>
         <div><Label k="email" /><input {...field("email")} type="email" inputMode="email" className={input} autoComplete="email" value={f.email} onChange={(e) => set("email", e.target.value)} /><Err k="email" /></div>
-        <div><Label k="country" /><input {...field("country")} className={input} autoComplete="country-name" value={f.country} onChange={(e) => set("country", e.target.value)} /><Err k="country" /></div>
         <div>
           <Label k="enquiry" />
           <select {...field("enquiry")} className={`${input} appearance-none bg-[url('data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2216%22 height=%2216%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%230A2540%22 stroke-width=%222%22><path d=%22m6 9 6 6 6-6%22/></svg>')] bg-[length:16px] bg-[right_14px_center] bg-no-repeat pr-10`} value={f.enquiry} onChange={(e) => set("enquiry", e.target.value as EnquiryKey)}>
-            <option value="">Select an enquiry type</option>
+            <option value="">Select an area of interest</option>
             {enquiryTypes.map((t) => <option key={t.key} value={t.key}>{t.label}</option>)}
           </select>
           <Err k="enquiry" />
@@ -206,10 +197,10 @@ export function ContactForm() {
           <p id={`${uid}-how`} className="mb-4 text-[0.92rem] text-muted">
             {site.formEndpoint
               ? "Your enquiry will be sent to the RANControl team."
-              : "This website does not send or store form data. When you continue, your enquiry is prepared as an email for you to send from your own email account."}
+              : "This website does not send or store form data. Your email app opens with the enquiry ready for you to review and send."}
           </p>
           <button type="submit" disabled={stage === "sending"} className="inline-flex min-h-12 items-center rounded-[6px] bg-blue px-6 font-display font-semibold text-white transition-colors hover:bg-blue-dark disabled:opacity-60">
-            {site.formEndpoint ? (stage === "sending" ? "Sending…" : "Send enquiry") : "Prepare enquiry email"}
+            {site.formEndpoint ? (stage === "sending" ? "Sending…" : "Send enquiry") : "Open email to send enquiry"}
           </button>
         </div>
       </form>
@@ -217,14 +208,14 @@ export function ContactForm() {
       <div ref={readyRef} tabIndex={-1} aria-live="polite" className="outline-none">
         {stage === "ready" && (
           <div className="mt-8 rounded-[10px] border-2 border-blue bg-[#F2F6FF] p-6">
-            <h2 className="font-display text-xl font-semibold text-ink">Your enquiry is ready to send</h2>
+            <h2 className="font-display text-xl font-semibold text-ink">Your email app should now be open</h2>
             <p className="mt-2 text-body">
-              It has <strong>not</strong> been sent yet. Open it in your email app, check it and send it to{" "}
+              The enquiry has <strong>not</strong> been sent yet. Review it in your email app and send it to{" "}
               <a className="break-all text-blue underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
               <a href={mailto} className="inline-flex min-h-12 items-center gap-2 rounded-[6px] bg-navy px-5 font-display font-semibold text-white hover:bg-blue">
-                <Mail aria-hidden="true" className="h-4 w-4" /> Open in email app
+                <Mail aria-hidden="true" className="h-4 w-4" /> Open email again
               </a>
               <button type="button" onClick={copy} className="inline-flex min-h-12 items-center gap-2 rounded-[6px] border border-navy/30 bg-white px-5 font-display font-semibold text-navy hover:border-navy">
                 {copied === "done" ? <Check aria-hidden="true" className="h-4 w-4" /> : <Copy aria-hidden="true" className="h-4 w-4" />}

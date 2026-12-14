@@ -1,8 +1,7 @@
 import { Mail } from "lucide-react";
 import { PageHero } from "@/components/ui/PageHero";
-import { Section, SectionHeading } from "@/components/ui/Section";
-import { CtaBand } from "@/components/sections/CtaBand";
-import { asset, cta, site } from "@/config/site";
+import { developmentPath } from "@/content/engagement";
+import { asset, site } from "@/config/site";
 import { pageMetadata } from "@/config/metadata";
 
 export const metadata = pageMetadata({
@@ -11,98 +10,79 @@ export const metadata = pageMetadata({
   path: "/about/",
 });
 
-const journey = [
-  { name: "Research", text: "Investigating intelligent RAN control for latency-critical services and developing the decision framework." },
-  { name: "Proof of concept", text: "A proof-of-concept closed-loop environment has been established for experimental evaluation." },
-  { name: "Industry validation", text: "Validating requirements, integration and use cases with industry partners in representative environments." },
-  { name: "Commercialisation", text: "Developing a route to market with commercial and technology partners." },
-];
-
 export default function AboutPage() {
+  const contact = site.team[0];
   return (
     <>
-      <PageHero title="Translating adaptive network intelligence into practical solutions." intro={site.institution.statement} />
+      <PageHero label="About" title="Research-driven, built for industry." intro={site.institution.statement} />
 
-      <Section labelledBy="why-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5"><SectionHeading id="why-title" title="Why RANControl exists." /></div>
+      {/* Mission */}
+      <section aria-labelledby="mission-title" className="section bg-white">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 id="mission-title" className="h2 lg:col-span-5">Our mission</h2>
           <div className="space-y-4 text-body lg:col-span-7">
-            <p className="lead text-ink">Wireless networks are being asked to carry applications that cannot tolerate late data, on infrastructure shared with everything else.</p>
-            <p>Meeting a service target under ideal conditions is relatively straightforward. Maintaining it as load, interference, mobility and radio conditions change is significantly harder. Operators need automation that can protect service-level performance without excessive resource reservation, rigid rules or continuous manual optimisation.</p>
-            <p>Open RAN creates the opportunity to address this in software: applications in the RAN Intelligent Controller can observe the network and act on it in near real time.</p>
+            <p className="lead text-ink">To help wireless networks protect the services that matter most, by turning network observations into timely, adaptive control decisions.</p>
+            <p>Maintaining a service target under changing load, interference and mobility is hard. RANControl aims to make that protection proactive and resource-aware, within the open interfaces of Open RAN.</p>
           </div>
         </div>
-      </Section>
+      </section>
 
-      <Section tone="mist" labelledBy="vision-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5"><SectionHeading id="vision-title" title="Our vision." /></div>
-          <div className="space-y-4 text-body lg:col-span-7">
-            <p className="lead text-ink">Wireless networks that anticipate service degradation and adapt their resources intelligently, instead of reacting after performance has already been lost.</p>
-            <p>In that vision, critical services are protected when they need it, resources are released when they do not, and operators keep clear oversight of how the network is controlled.</p>
+      {/* Research towards commercialisation */}
+      <section aria-labelledby="journey-title" className="section bg-mist">
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+            <h2 id="journey-title" className="h2 lg:col-span-5">Research towards commercialisation</h2>
+            <p className="text-body lg:col-span-7">RANControl is a two-year research and commercialisation project (2026 to 2028). A proof-of-concept closed-loop environment has been established, and the project is progressing towards broader network scenarios, service-assurance evaluation and O-RAN-based integration and validation.</p>
           </div>
+          <ol className="mt-10 grid md:grid-cols-5">
+            {developmentPath.map((m, i) => (
+              <li key={m.name} className="relative pb-6 pl-8 md:pb-0 md:pl-0 md:pr-5">
+                <span aria-hidden="true" className={`absolute left-0 top-1 block h-3.5 w-3.5 rounded-full border-2 md:static ${m.status === "current" ? "border-blue bg-blue" : "border-slate bg-white"}`} />
+                {i < developmentPath.length - 1 && <span aria-hidden="true" className="absolute left-[6px] top-6 h-[calc(100%-1rem)] w-px bg-slate/60 md:left-5 md:right-1 md:top-[7px] md:h-px md:w-auto" />}
+                <p className={`text-[0.8rem] font-semibold md:mt-4 ${m.status === "current" ? "text-blue" : "text-muted"}`}>{m.status === "current" ? "In progress" : "Planned"}</p>
+                <h3 className="mt-0.5 font-display font-semibold text-ink">{m.name}</h3>
+                <p className="mt-1 text-[0.9rem] text-body">{m.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </Section>
+      </section>
 
-      <Section labelledBy="journey-title">
-        <SectionHeading id="journey-title" title="From research to commercialisation." intro={`${site.funding.supportLine} The project is progressing towards broader network scenarios, service-assurance evaluation and O-RAN-based integration and validation.`} />
-        <ol className="mt-12 grid border-t-2 border-navy md:grid-cols-4">
-          {journey.map((j, i) => (
-            <li key={j.name} className="border-b border-line py-6 md:border-b-0 md:border-r md:px-5 md:first:pl-0 md:last:border-r-0">
-              <h3 className="h3">{j.name}</h3>
-              <p className={`mt-1 text-[0.85rem] font-medium ${i < 2 ? "text-navy" : "text-muted"}`}>{i === 0 ? "Ongoing" : i === 1 ? "Established" : "Planned direction"}</p>
-              <p className="mt-2 text-[0.97rem] text-body">{j.text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      <Section tone="mist" id="team" labelledBy="team-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      {/* Team */}
+      <section aria-labelledby="team-title" className="section bg-white">
+        <div className="wrap grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
-            <SectionHeading id="team-title" title="Research and engineering behind RANControl." />
+            <h2 id="team-title" className="h2">Research and engineering team</h2>
           </div>
           <div className="lg:col-span-7">
-            <p className="lead text-body">RANControl brings together expertise in artificial intelligence, reinforcement learning, telecommunications networks and intelligent network control at Atlantic Technological University, Ireland. The project is focused on translating advances in adaptive network intelligence into practical solutions for next-generation wireless networks.</p>
-            <ul className="mt-10 grid max-w-[30rem] gap-6">
-              {site.team.map((m) => (
-                <li key={m.email} className="rounded-[10px] border border-line bg-white p-6">
-                  {m.photo && <img src={asset(m.photo)} alt={m.name} className="mb-4 h-20 w-20 rounded-full object-cover" />}
-                  <p className="font-display text-lg font-semibold text-ink">{m.name}</p>
-                  <p className="mt-1 text-muted">{m.position}</p>
-                  <p className="text-muted">{m.institution}</p>
-                  <a href={`mailto:${m.email}`} className="mt-4 inline-flex items-center gap-2 font-medium text-blue underline-offset-2 [overflow-wrap:anywhere] hover:underline">
-                    <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />{m.email}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </Section>
-
-      <Section labelledBy="funding-title">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5"><SectionHeading id="funding-title" title="Support and acknowledgement." /></div>
-          <div className="space-y-4 text-body lg:col-span-7">
-            <p>{site.funding.supportLine}</p>
-            <p>{site.funding.statementEn}</p>
-            <p lang="ga" className="text-muted">{site.funding.statementGa}</p>
-            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-2">
-              <img src={asset("/brand/arc-hub-for-ict-logo.png")} width={235} height={176} alt="ARC Hub for ICT" className="h-14 w-auto" />
-              <img src={asset("/brand/research-ireland-logo.png")} width={372} height={76} alt="Taighde Éireann, Research Ireland" className="h-8 w-auto" />
+            <p className="text-body">RANControl brings together expertise in artificial intelligence, reinforcement learning, telecommunications networks and intelligent network control at Atlantic Technological University, Ireland.</p>
+            <div className="mt-6 rounded-[8px] border border-line p-6">
+              <p className="label">Primary contact</p>
+              <p className="mt-3 font-display text-lg font-semibold text-ink">{contact.name}</p>
+              <p className="text-muted">{contact.position}, {contact.institution}</p>
+              <a href={`mailto:${contact.email}`} className="mt-3 inline-flex items-center gap-2 font-medium text-blue underline-offset-2 [overflow-wrap:anywhere] hover:underline">
+                <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />{contact.email}
+              </a>
             </div>
           </div>
         </div>
-      </Section>
+      </section>
 
-      <CtaBand
-        title="Interested in working with us?"
-        text="We welcome conversations with network operators, technology vendors, integrators, industrial partners and research collaborators."
-        primary={cta.partnership}
-        secondaryLabel="Research collaboration"
-        secondaryEnquiry="research"
-      />
+      {/* Institutional and funding support */}
+      <section aria-labelledby="funding-title" className="section bg-mist">
+        <div className="wrap grid gap-6 lg:grid-cols-12 lg:gap-12">
+          <h2 id="funding-title" className="h2 lg:col-span-5">Institutional and funding support</h2>
+          <div className="space-y-3 text-body lg:col-span-7">
+            <p>RANControl is developed at {site.institution.name}, {site.institution.country}. {site.funding.supportLine}</p>
+            <p className="text-[0.93rem]">{site.funding.statementEn}</p>
+            <p lang="ga" className="text-[0.93rem] text-muted">{site.funding.statementGa}</p>
+            <div className="flex flex-wrap items-center gap-x-8 gap-y-4 pt-3">
+              <img src={asset("/brand/arc-hub-for-ict-logo.png")} width={235} height={176} alt="ARC Hub for ICT" className="h-12 w-auto mix-blend-multiply" />
+              <img src={asset("/brand/research-ireland-logo.png")} width={372} height={76} alt="Taighde Éireann, Research Ireland" className="h-7 w-auto mix-blend-multiply" />
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

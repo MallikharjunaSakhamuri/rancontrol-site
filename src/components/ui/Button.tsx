@@ -6,7 +6,7 @@ type Variant = "primary" | "secondary" | "onNavy" | "onNavyGhost" | "text";
 
 const styles: Record<Variant, string> = {
   primary:
-    "bg-navy text-white hover:bg-navy-3 border border-navy hover:border-navy-3",
+    "bg-blue text-white hover:bg-blue-dark border border-blue hover:border-blue-dark",
   secondary:
     "bg-white text-navy border border-navy/25 hover:border-navy hover:bg-mist",
   onNavy:
