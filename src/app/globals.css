@@ -38,6 +38,23 @@
 }
 
 @layer components {
+  /* Homepage banner: deep navy with a soft blue light behind the photograph and a faint engineering grid. */
+  .hero-band {
+    background:
+      radial-gradient(60% 80% at 82% 45%, rgba(21, 101, 255, 0.30) 0%, rgba(21, 101, 255, 0) 70%),
+      radial-gradient(40% 60% at 8% 110%, rgba(0, 184, 212, 0.14) 0%, rgba(0, 184, 212, 0) 70%),
+      linear-gradient(135deg, #0A2540 0%, #0F2E4F 55%, #123659 100%);
+  }
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: -1px -1px;
+    mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.9) 70%, #000 100%);
+    -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.9) 70%, #000 100%);
+  }
+
   .wrap { @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10; }
   .section { @apply py-10 sm:py-14 lg:py-[72px]; }
   .h1 { @apply font-display font-bold text-[2.25rem] leading-[1.08] sm:text-[2.75rem] lg:text-[3.35rem]; letter-spacing: -0.025em; }

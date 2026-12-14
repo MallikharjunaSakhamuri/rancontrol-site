@@ -23,24 +23,25 @@ export default function Home() {
   return (
     <>
       {/* 1. Compact hero */}
-      <section aria-labelledby="hero-title" className="border-b border-line bg-white">
-        <div className="wrap grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-12 lg:gap-12 lg:py-10">
+      <section aria-labelledby="hero-title" className="hero-band on-navy relative isolate overflow-hidden">
+        <div aria-hidden="true" className="hero-grid absolute inset-0 -z-10" />
+        <div className="wrap grid items-center gap-8 py-12 sm:py-14 lg:grid-cols-12 lg:gap-12 lg:py-14">
           <div className="lg:col-span-6">
-            <p className="label">Adaptive intelligence for Open RAN</p>
-            <h1 id="hero-title" className="h1 mt-5">
+            <p className="label text-cyan!">Adaptive intelligence for Open RAN</p>
+            <h1 id="hero-title" className="h1 mt-5 text-white">
               Intelligent RAN control.
               <br />
               Proactive service assurance.
             </h1>
-            <p className="lead mt-5 max-w-[34rem] text-body">
+            <p className="lead mt-5 max-w-[34rem] text-onnavy">
               RANControl is designed to help wireless networks anticipate service degradation, protect critical applications and adapt radio resources through intelligent, near-real-time control.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href={contactHref("demo")} variant="primary">Request a Demo</ButtonLink>
-              <ButtonLink href="/technology/" variant="secondary" arrow>Explore the Technology</ButtonLink>
+              <ButtonLink href="/technology/" variant="onNavyGhost" arrow>Explore the Technology</ButtonLink>
             </div>
           </div>
-          <div className="lg:col-span-6">
+          <div className="rounded-[10px] p-1.5 ring-1 ring-white/12 bg-white/[0.04] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)] lg:col-span-6">
             <Photo
               base="/images/photos/hero-network-lab"
               widths={[1176, 720]}
@@ -52,6 +53,7 @@ export default function Home() {
             />
           </div>
         </div>
+        <div aria-hidden="true" className="h-[3px] w-full bg-[linear-gradient(90deg,#1565FF_0%,#00B8D4_60%,rgba(0,184,212,0)_100%)]" />
       </section>
 
       {/* 2. Customer problem and value */}
