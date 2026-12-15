@@ -20,13 +20,22 @@ export default function ContactPage() {
           <h1 id="page-title" className="h1 mt-4">Talk to the team.</h1>
           <p className="mt-4 text-body">Request a demonstration, discuss integration or a partnership, or tell us about a use case.</p>
           <div className="mt-8 border-t border-line pt-6">
-            <p className="font-display text-lg font-semibold text-ink">{site.contact.name}</p>
+            <p className="text-[0.8rem] font-semibold text-muted">Primary contact</p>
+            <p className="mt-1 font-display text-lg font-semibold text-ink">{site.contact.name}</p>
             <p className="text-muted">{site.contact.position}</p>
             <p className="text-muted">{site.contact.institution}</p>
             <a href={`mailto:${site.contact.email}`} className="mt-3 inline-flex items-center gap-2 font-semibold text-blue underline underline-offset-4 [overflow-wrap:anywhere]">
               <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />
               {site.contact.email}
             </a>
+          </div>
+          <div className="mt-6 border-t border-line pt-6">
+            <p className="text-[0.8rem] font-semibold text-muted">Project lead</p>
+            <p className="mt-1 font-display font-semibold text-ink">
+              {site.technologyResearcher.name}, <span className="font-medium text-steel">{site.technologyResearcher.postNominals}</span>
+            </p>
+            <p className="text-muted">{site.technologyResearcher.role}</p>
+            <p className="text-muted">{site.technologyResearcher.institution}</p>
           </div>
           <p className="mt-8 text-[0.88rem] text-muted">
             {site.formEndpoint
