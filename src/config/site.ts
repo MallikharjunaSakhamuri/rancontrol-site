@@ -50,6 +50,14 @@ export const site = {
    * Public team profiles. Only confirmed people appear here; more can be added once approved.
    * Photographs are optional and are shown only when supplied.
    */
+  /** Project lead, as stated by the project (Dec 2026). No email or profile link until one is supplied. */
+  technologyResearcher: {
+    name: "Dr. Shagufta Henna",
+    postNominals: "SFHEA, SMIEEE",
+    role: "Technology Researcher (TR)",
+    institution: "Atlantic Technological University, Ireland",
+  },
+
   team: [
     {
       name: "Dr. MallikharjunaRao Sakhamuri",

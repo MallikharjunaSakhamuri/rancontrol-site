@@ -12,6 +12,8 @@ export const metadata = pageMetadata({
 
 export default function AboutPage() {
   const contact = site.team[0];
+  const tr = site.technologyResearcher;
+  const arcHub = site.funding.links[0];
   return (
     <>
       <PageHero label="About" title="Research-driven, built for industry." intro={site.institution.statement} />
@@ -32,7 +34,16 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
             <h2 id="journey-title" className="h2 lg:col-span-5">Research towards commercialisation</h2>
-            <p className="text-body lg:col-span-7">RANControl is a two-year research and commercialisation project (2026 to 2028). A proof-of-concept closed-loop environment has been established, and the project is progressing towards broader network scenarios, service-assurance evaluation and O-RAN-based integration and validation.</p>
+            <div className="space-y-4 text-body lg:col-span-7">
+              <p className="lead text-ink">
+                RANControl is being developed at{" "}
+                <a href={site.institution.url} className="underline decoration-ice underline-offset-4 hover:text-blue hover:decoration-blue">{site.institution.name}</a>{" "}
+                as part of the{" "}
+                <a href={arcHub.href} className="underline decoration-ice underline-offset-4 hover:text-blue hover:decoration-blue">{arcHub.label}</a>{" "}
+                programme, led by {tr.name}, {tr.postNominals}, as the project&rsquo;s {tr.role}.
+              </p>
+              <p>It is a two-year research and commercialisation project (2026 to 2028). A proof-of-concept closed-loop environment has been established, and the project is progressing towards broader network scenarios, service-assurance evaluation and O-RAN-based integration and validation.</p>
+            </div>
           </div>
           <ol className="mt-10 grid md:grid-cols-5">
             {developmentPath.map((m, i) => (
@@ -56,13 +67,21 @@ export default function AboutPage() {
           </div>
           <div className="lg:col-span-7">
             <p className="text-body">RANControl brings together expertise in artificial intelligence, reinforcement learning, telecommunications networks and intelligent network control at Atlantic Technological University, Ireland.</p>
-            <div className="mt-6 rounded-[8px] border border-line p-6">
+            <div className="mt-6 grid gap-4">
+            <div className="rounded-[8px] border border-line p-6">
+              <p className="label">{tr.role}</p>
+              <p className="mt-3 font-display text-lg font-semibold text-ink">{tr.name}</p>
+              <p className="text-[0.9rem] font-medium text-steel">{tr.postNominals}</p>
+              <p className="mt-1 text-muted">Project lead, {tr.institution}</p>
+            </div>
+            <div className="rounded-[8px] border border-line p-6">
               <p className="label">Primary contact</p>
               <p className="mt-3 font-display text-lg font-semibold text-ink">{contact.name}</p>
               <p className="text-muted">{contact.position}, {contact.institution}</p>
               <a href={`mailto:${contact.email}`} className="mt-3 inline-flex items-center gap-2 font-medium text-blue underline-offset-2 [overflow-wrap:anywhere] hover:underline">
                 <Mail aria-hidden="true" className="h-4 w-4 shrink-0" />{contact.email}
               </a>
+            </div>
             </div>
           </div>
         </div>
